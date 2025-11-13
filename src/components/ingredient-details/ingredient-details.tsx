@@ -4,9 +4,7 @@ import { Preloader } from '../ui/preloader';
 import { IngredientDetailsUI } from '../ui/ingredient-details';
 
 import { useDispatch, useSelector } from '../../services/store';
-import {
-  getIngredientById,
-} from '../../services/slices/ingredients-slice';
+import { getIngredientById } from '../../services/slices/ingredients-slice';
 
 export const IngredientDetails: FC = () => {
   /** TODO: взять переменную из стора */

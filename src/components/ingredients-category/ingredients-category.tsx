@@ -4,9 +4,7 @@ import { TIngredient } from '@utils-types';
 import { IngredientsCategoryUI } from '../ui/ingredients-category';
 
 import { useDispatch, useSelector } from '../../services/store';
-import {
-  burgerConstructorSelector,
-} from '../../services/slices/burger-slice';
+import { burgerConstructorSelector } from '../../services/slices/burger-slice';
 
 export const IngredientsCategory = forwardRef<
   HTMLUListElement,

@@ -119,7 +119,7 @@ export const checkUserAuth = createAsyncThunk(
   async (_, { dispatch }) => {
     const refreshToken = localStorage.getItem('refreshToken');
     if (refreshToken) {
-      dispatch(getUser());
+      await dispatch(getUser());
     }
   }
 );

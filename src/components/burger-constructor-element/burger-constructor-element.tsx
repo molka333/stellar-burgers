@@ -4,7 +4,7 @@ import { BurgerConstructorElementProps } from './type';
 import { useDispatch, useSelector } from '../../services/store';
 import {
   removeIngredient,
-  moveIngredient,
+  moveIngredient
 } from '../../services/slices/burger-slice';
 
 export const BurgerConstructorElement: FC<BurgerConstructorElementProps> = memo(

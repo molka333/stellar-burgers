@@ -7,9 +7,7 @@ import {
   fetchOrderByNumber,
   orderDetailsSelector
 } from '../../services/slices/order-slice';
-import {
-  ingredientsSelector
-} from '../../services/slices/ingredients-slice';
+import { ingredientsSelector } from '../../services/slices/ingredients-slice';
 import { useDispatch, useSelector } from '../../services/store';
 
 export const OrderInfo: FC = () => {

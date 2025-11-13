@@ -7,7 +7,7 @@ import {
 } from '../../services/slices/auth-slice';
 import { Navigate, useLocation } from 'react-router';
 import { Preloader } from '@ui';
-import { FC, useEffect } from 'react';
+import { FC, useEffect, useState } from 'react';
 
 type ProtectedRouteProps = {
   onlyUnAuth?: boolean;
@@ -23,14 +23,16 @@ export const ProtectedRoute: FC<ProtectedRouteProps> = ({
   const user = useSelector(userSelector);
   const loading = useSelector(authLoadingSelector);
   const location = useLocation();
+  const [authChecked, setAuthChecked] = useState(false);
 
   useEffect(() => {
     dispatch(checkUserAuth());
+    setAuthChecked(true);
   }, [dispatch]);
 
   console.log(user, onlyUnAuth);
 
-  if (loading) {
+  if (loading || !authChecked) {
     return <Preloader />;
   }
 

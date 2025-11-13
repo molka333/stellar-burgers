@@ -4,10 +4,7 @@ import { useLocation } from 'react-router-dom';
 import { BurgerIngredientUI } from '@ui';
 import { TBurgerIngredientProps } from './type';
 import { useDispatch, useSelector } from '../../services/store';
-import {
-  setBun,
-  addIngredient,
-} from '../../services/slices/burger-slice';
+import { setBun, addIngredient } from '../../services/slices/burger-slice';
 
 export const BurgerIngredient: FC<TBurgerIngredientProps> = memo(
   ({ ingredient, count }) => {
