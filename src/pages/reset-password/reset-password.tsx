@@ -3,12 +3,15 @@ import { useNavigate } from 'react-router-dom';
 
 import { resetPasswordApi } from '@api';
 import { ResetPasswordUI } from '@ui-pages';
+import { useLocation } from 'react-router';
 
 export const ResetPassword: FC = () => {
   const navigate = useNavigate();
   const [password, setPassword] = useState('');
   const [token, setToken] = useState('');
   const [error, setError] = useState<Error | null>(null);
+  const location = useLocation();
+  const from = location.state?.from || '/';
 
   const handleSubmit = (e: SyntheticEvent) => {
     e.preventDefault();
@@ -35,6 +38,7 @@ export const ResetPassword: FC = () => {
       setPassword={setPassword}
       setToken={setToken}
       handleSubmit={handleSubmit}
+      from={from}
     />
   );
 };
