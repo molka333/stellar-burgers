@@ -16,6 +16,11 @@ describe('Burger Constructor', () => {
     cy.wait('@getIngredients');
   });
 
+  afterEach(() => {
+    cy.clearLocalStorage();
+    cy.clearCookies();
+  });
+
   it('отображаются все ингридиенты', () => {
     cy.get('[data-testid=ingredient-item]').should('have.length.at.least', 4);
   });
@@ -55,6 +60,7 @@ describe('Burger Constructor', () => {
     cy.get('[data-testid="modal"]').should('contain', 'Краторная булка N-200i');
     cy.get('[data-testid="modal-content"]').should('be.visible');
     cy.get('[data-testid="close-modal"]').click();
+    cy.get('[data-testid="modal"]').should('not.exist');
   });
 
   it('открытие модального окна и закрытие по оверлею', () => {
@@ -63,6 +69,7 @@ describe('Burger Constructor', () => {
     cy.get('[data-testid="modal"]').should('contain', 'Краторная булка N-200i');
     cy.get('[data-testid="modal-content"]').should('be.visible');
     cy.get('[data-testid="modal-overlay"]').click({ force: true });
+    cy.get('[data-testid="modal"]').should('not.exist');
   });
 
   it('добавить булку в конструктор', () => {
